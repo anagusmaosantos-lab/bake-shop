@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bake Shop - Confeitaria da Matemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" id="app">
+    <!-- Cabeçalho do jogo -->
+    <header class="topo">
+      <div class="titulo-area">
+        <span class="icone-logo" aria-hidden="true">🍓</span>
+        <h1>Bake Shop</h1>
+      </div>
+      <div class="controles-topo">
+        <button type="button" id="btn-tema" class="btn-icone" aria-label="Alternar tema claro e escuro" title="Mudar tema">
+          🌓
+        </button>
+        <div class="placar" aria-live="polite">
+          <span>Pedido: <strong id="texto-rodada">1/6</strong></span>
+          <span>Pontos: <strong id="texto-pontos">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="cartao tela ativa">
+      <div class="ilustracao-capa" aria-hidden="true">🧁🍓🥣</div>
+      <h2>Bem-vindo à Bake Shop!</h2>
+      <p class="descricao">
+        Ajude a confeiteira <strong>Lili</strong> a preparar 6 pedidos deliciosos!
+        Leia a receita original e calcule a quantidade certa de cada ingrediente para o pedido do cliente.
+      </p>
+      <div class="dica-regra">
+        <p><strong>Como jogar:</strong> Use os botões <strong>+</strong> e <strong>-</strong> para colocar os ingredientes na tigela. Depois, clique em <strong>Assar Pedido!</strong></p>
+      </div>
+      <button type="button" id="btn-comecar" class="btn-principal">Abrir Confeitaria</button>
+    </section>
+
+    <!-- Tela do Jogo -->
+    <section id="tela-jogo" class="cartao tela" hidden>
+      <!-- Cartão do Cliente e Receita Base -->
+      <div class="painel-pedido">
+        <div class="cliente-fala">
+          <span class="avatar-cliente" id="avatar-cliente" aria-hidden="true">👧</span>
+          <div>
+            <p class="nome-cliente" id="nome-cliente">Cliente 1</p>
+            <p class="texto-pedido" id="texto-pedido">Carregando pedido...</p>
+          </div>
+        </div>
+
+        <div class="receita-base">
+          <h3>📖 Receita Original (para 1 porção)</h3>
+          <ul id="lista-receita-base" class="lista-receita">
+            <!-- Preenchido pelo JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bancada com a Tigela e Controles -->
+      <div class="bancada">
+        <div class="tigela-area">
+          <div class="tigela" id="tigela-visual">
+            <span class="tigela-emoji" aria-hidden="true">🥣</span>
+            <p class="tigela-status" id="tigela-status">Tigela vazia</p>
+          </div>
+        </div>
+
+        <div class="ingredientes-controles" id="controles-ingredientes">
+          <!-- Controles de + e - gerados pelo JavaScript -->
+        </div>
+      </div>
+
+      <!-- Área de Feedback (Acerto ou Erro) -->
+      <div id="caixa-feedback" class="feedback" role="status" aria-live="polite" hidden>
+        <p id="mensagem-feedback"></p>
+        <button type="button" id="btn-proximo" class="btn-secundario">Próximo Pedido ➔</button>
+      </div>
+
+      <!-- Botão de Ação Principal -->
+      <div class="acoes-rodada" id="area-assar">
+        <button type="button" id="btn-limpar" class="btn-limpar">Esvaziar Tigela</button>
+        <button type="button" id="btn-assar" class="btn-principal">Assar Pedido! 🧁</button>
+      </div>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="tela-fim" class="cartao tela" hidden>
+      <div class="ilustracao-capa" aria-hidden="true">🏆🍰🍓</div>
+      <h2>Turno Encerrado!</h2>
+      <p id="mensagem-final" class="descricao">Você completou todos os pedidos da confeitaria!</p>
+      <div class="resumo-final">
+        <p>Pontuação Final: <strong id="pontos-finais">0</strong> de <strong id="pontos-maximos">600</strong></p>
+        <p>Acertos de primeira: <strong id="acertos-finais">0</strong> de 6 pedidos</p>
+      </div>
+      <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente 🔄</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

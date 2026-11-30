@@ -1,0 +1,16 @@
+{
+  "slug": "bake-shop",
+  "title": "Bake Shop",
+  "author": "Grupinho do 8B - Aluno do Bruno",
+  "authorClass": "8B",
+  "discipline": "Matemática",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["matemática", "proporção", "multiplicação", "confeitaria", "receitas"],
+  "description": "Ajude a confeiteira Lili a preparar 6 pedidos deliciosos calculando as proporções certas de cada ingrediente.",
+  "instructions": "Leia o pedido do cliente e a receita original. Use os botões + e - para colocar a quantidade proporcional de cada ingrediente na tigela e clique em Assar Pedido.",
+  "duration": "3 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-30"
+}
